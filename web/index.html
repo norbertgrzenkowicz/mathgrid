@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MathGrid - Daily math puzzle. Fill the 3×3 grid with numbers that satisfy both the row operation and column target.">
+    <meta name="theme-color" content="#1e1b4b">
+    <title>MathGrid — Daily Math Puzzle</title>
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="MathGrid">
+    <meta property="og:description" content="Daily math puzzle — can you solve today's grid?">
+    <meta property="og:type" content="website">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <h1 class="logo">MathGrid</h1>
+            <span class="date-display" id="date-display"></span>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn" id="how-to-play-btn" title="How to play" aria-label="How to play">
+                <span aria-hidden="true">?</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Loading Screen -->
+    <div id="loading" class="loading-screen">
+        <div class="spinner"></div>
+        <p>Generating today's puzzle&hellip;</p>
+    </div>
+
+    <!-- Main Game -->
+    <main id="game" class="game" style="display:none">
+        <!-- Difficulty Selector -->
+        <div class="difficulty-bar">
+            <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+            <button class="difficulty-btn active" data-difficulty="medium">Medium</button>
+            <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-label">Time</span>
+                <span class="stat-value" id="timer">0:00</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Score</span>
+                <span class="stat-value" id="score">900</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Wrong</span>
+                <span class="stat-value" id="wrong-count">0</span>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+            </div>
+            <span class="progress-text" id="progress-text">0/9</span>
+        </div>
+
+        <!-- Puzzle Grid -->
+        <section class="grid-wrapper" aria-label="Puzzle grid">
+            <div class="puzzle-grid" id="puzzle-grid">
+                <!-- Dynamically populated by game.js -->
+            </div>
+        </section>
+
+        <!-- Input Area (slides up when cell selected) -->
+        <div class="input-area" id="input-area" role="region" aria-label="Answer input">
+            <div class="input-hint" id="input-hint"></div>
+            <div class="input-row">
+                <input
+                    type="number"
+                    id="answer-input"
+                    class="answer-input"
+                    placeholder="Enter a number"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    min="1"
+                    max="9999"
+                    autocomplete="off"
+                    aria-label="Your answer"
+                />
+                <button class="submit-btn" id="answer-submit">Submit</button>
+                <button class="cancel-btn" id="answer-cancel" aria-label="Cancel">&times;</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Completion Screen (overlay) -->
+    <div class="completion-screen" id="completion-screen" role="dialog" aria-modal="true" aria-label="Puzzle complete">
+        <div class="completion-card">
+            <div class="completion-emoji">&#127881;</div>
+            <h2>Puzzle Complete!</h2>
+            <div class="star-rating" id="star-rating" aria-live="polite">&#9733;&#9733;&#9733;&#9734;&#9734;</div>
+            <div class="final-stats">
+                <div class="final-stat">
+                    <span class="final-label">Score</span>
+                    <span class="final-value" id="final-score">900</span>
+                </div>
+                <div class="final-stat">
+                    <span class="final-label">Time</span>
+                    <span class="final-value" id="final-time">0:00</span>
+                </div>
+                <div class="final-stat">
+                    <span class="final-label">Wrong</span>
+                    <span class="final-value" id="final-wrong">0</span>
+                </div>
+            </div>
+            <div class="completion-actions">
+                <button class="share-btn" id="share-btn">&#128228; Share Result</button>
+                <button class="secondary-btn" id="new-game-btn">See Grid</button>
+            </div>
+            <p class="next-puzzle-text">Next puzzle in <span id="next-puzzle-countdown">--:--:--</span></p>
+        </div>
+    </div>
+
+    <!-- Modal (how to play, errors) -->
+    <div class="modal-overlay" id="modal" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modal-title">How to Play</h2>
+                <button class="icon-btn modal-close" id="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="puzzle.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
