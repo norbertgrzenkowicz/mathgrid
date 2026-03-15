@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Primary meta -->
+    <title>MathGrid — Daily Math Puzzle</title>
+    <meta name="description" content="A free daily 3×3 math puzzle. Fill the grid with numbers that satisfy the row operations and column targets. New puzzle every day at midnight. Free to play.">
+    <meta name="keywords" content="math puzzle, daily puzzle, number game, math game, wordle math, math grid, brain teaser">
+    <meta name="author" content="MathGrid">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://mathgrid.app/">
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#1e1b4b">
+    <meta name="color-scheme" content="dark light">
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MathGrid">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180x180.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MathGrid">
+    <meta property="og:title" content="MathGrid — Daily Math Puzzle">
+    <meta property="og:description" content="A daily 3×3 math puzzle. Fill the grid with numbers that satisfy the row operations and column targets. Free, no signup required.">
+    <meta property="og:url" content="https://mathgrid.app/">
+    <meta property="og:image" content="https://mathgrid.app/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MathGrid daily puzzle — fill the 3×3 grid with numbers">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MathGrid — Daily Math Puzzle">
+    <meta name="twitter:description" content="A daily 3×3 math puzzle. Fill the grid with numbers that satisfy the row operations and column targets. Free to play.">
+    <meta name="twitter:image" content="https://mathgrid.app/og-image.png">
+    <meta name="twitter:image:alt" content="MathGrid daily puzzle">
+
+    <!-- JSON-LD structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MathGrid",
+      "url": "https://mathgrid.app/",
+      "description": "A free daily 3×3 math puzzle game. Fill the grid with numbers that satisfy row operations and column targets.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "genre": ["Puzzle", "Math", "Educational"],
+      "inLanguage": "en"
+    }
+    </script>
+
+    <!-- Plausible Analytics (privacy-friendly, no cookies) -->
+    <!-- Replace 'mathgrid.app' with your actual domain after setting up Plausible -->
+    <script defer data-domain="mathgrid.app" src="https://plausible.io/js/script.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <h1 class="logo">MathGrid</h1>
+            <span class="date-display" id="date-display"></span>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn" id="how-to-play-btn" title="How to play" aria-label="How to play">
+                <span aria-hidden="true">?</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Loading Screen -->
+    <div id="loading" class="loading-screen">
+        <div class="spinner"></div>
+        <p>Generating today's puzzle&hellip;</p>
+    </div>
+
+    <!-- Main Game -->
+    <main id="game" class="game" style="display:none">
+        <!-- Difficulty Selector -->
+        <div class="difficulty-bar">
+            <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+            <button class="difficulty-btn active" data-difficulty="medium">Medium</button>
+            <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-label">Time</span>
+                <span class="stat-value" id="timer">0:00</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Score</span>
+                <span class="stat-value" id="score">900</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Wrong</span>
+                <span class="stat-value" id="wrong-count">0</span>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+            </div>
+            <span class="progress-text" id="progress-text">0/9</span>
+        </div>
+
+        <!-- Puzzle Grid -->
+        <section class="grid-wrapper" aria-label="Puzzle grid">
+            <div class="puzzle-grid" id="puzzle-grid">
+                <!-- Dynamically populated by game.js -->
+            </div>
+        </section>
+
+        <!-- Input Area (slides up when cell selected) -->
+        <div class="input-area" id="input-area" role="region" aria-label="Answer input">
+            <div class="input-hint" id="input-hint"></div>
+            <div class="input-row">
+                <input
+                    type="number"
+                    id="answer-input"
+                    class="answer-input"
+                    placeholder="Enter a number"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    min="1"
+                    max="9999"
+                    autocomplete="off"
+                    aria-label="Your answer"
+                />
+                <button class="submit-btn" id="answer-submit">Submit</button>
+                <button class="cancel-btn" id="answer-cancel" aria-label="Cancel">&times;</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Completion Screen (overlay) -->
+    <div class="completion-screen" id="completion-screen" role="dialog" aria-modal="true" aria-label="Puzzle complete">
+        <div class="completion-card">
+            <div class="completion-emoji">&#127881;</div>
+            <h2>Puzzle Complete!</h2>
+            <div class="star-rating" id="star-rating" aria-live="polite">&#9733;&#9733;&#9733;&#9734;&#9734;</div>
+            <div class="final-stats">
+                <div class="final-stat">
+                    <span class="final-label">Score</span>
+                    <span class="final-value" id="final-score">900</span>
+                </div>
+                <div class="final-stat">
+                    <span class="final-label">Time</span>
+                    <span class="final-value" id="final-time">0:00</span>
+                </div>
+                <div class="final-stat">
+                    <span class="final-label">Wrong</span>
+                    <span class="final-value" id="final-wrong">0</span>
+                </div>
+            </div>
+            <div class="completion-actions">
+                <button class="share-btn" id="share-btn">&#128228; Share Result</button>
+                <button class="secondary-btn" id="new-game-btn">See Grid</button>
+            </div>
+            <p class="next-puzzle-text">Next puzzle in <span id="next-puzzle-countdown">--:--:--</span></p>
+        </div>
+    </div>
+
+    <!-- Modal (how to play, errors) -->
+    <div class="modal-overlay" id="modal" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modal-title">How to Play</h2>
+                <button class="icon-btn modal-close" id="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Install prompt banner (shown when browser offers PWA install) -->
+    <div class="install-banner" id="install-banner" hidden>
+        <span>Add MathGrid to your home screen</span>
+        <div class="install-banner-actions">
+            <button class="install-btn" id="install-btn">Install</button>
+            <button class="install-dismiss" id="install-dismiss" aria-label="Dismiss">&times;</button>
+        </div>
+    </div>
+
+    <script src="puzzle.js"></script>
+    <script src="game.js"></script>
+    <script src="pwa.js"></script>
+</body>
+</html>
