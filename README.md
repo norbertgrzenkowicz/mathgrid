@@ -1,6 +1,10 @@
 # MathGrid — Daily Math Puzzle
 
+**🎮 Play live at [mathgrid.app](https://mathgrid.app)**
+
 A daily 3×3 math puzzle game where you fill in numbers that satisfy both a row operation and a column target. A new puzzle drops every day at midnight, and everyone who plays on the same day gets the same puzzle.
+
+> **Free to play · No signup · Works offline · Installable as PWA**
 
 ---
 
@@ -111,16 +115,43 @@ python -m pytest tests/ -v
 ```
 mathgrid/
 ├── README.md
+├── DEPLOY.md                 # Deployment & setup instructions
+├── vercel.json               # Vercel deployment config
 ├── generator/
-│   ├── puzzle_generator.py   # Python puzzle generator
+│   ├── puzzle_generator.py   # Python puzzle generator (CLI)
 │   ├── requirements.txt      # pytest only
 │   └── tests/
 │       └── test_generator.py # Unit tests
 └── web/
-    ├── index.html            # Main game page (open this in browser)
+    ├── index.html            # Main game page
     ├── style.css             # Styling (light + dark mode)
     ├── puzzle.js             # Puzzle generation in JavaScript
-    └── game.js               # Game logic + UI controller
+    ├── game.js               # Game logic + UI controller
+    ├── pwa.js                # Service worker registration + install prompt
+    ├── sw.js                 # Service worker (offline support)
+    ├── manifest.json         # PWA manifest (installable)
+    ├── og-image.svg          # Open Graph image (1200×630)
+    └── icons/
+        ├── icon.svg          # Source icon (vector)
+        ├── icon-*.png        # Rasterized icons for PWA
+        ├── apple-touch-icon.png
+        └── generate-icons.sh # Script to re-render icons from SVG
+```
+
+---
+
+## Contributing
+
+1. Fork the repo
+2. `open web/index.html` — the game runs locally with no build step
+3. Make your change
+4. Test in Chrome + Firefox + Safari (especially mobile)
+5. Open a PR
+
+The Python generator and JS generator must stay in sync — if you change the seeding or generation algorithm in one, update the other and run the tests.
+
+```bash
+cd generator && python -m pytest tests/ -v
 ```
 
 ---

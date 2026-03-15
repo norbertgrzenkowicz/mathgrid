@@ -311,6 +311,21 @@ function handleWin() {
     GameState.endTime = Date.now();
     stopTimer();
     saveState();
+
+    // Analytics: track puzzle completion
+    const elapsed = Math.floor((GameState.endTime - GameState.startTime) / 1000);
+    const score = calculateScore();
+    if (typeof window.plausible === 'function') {
+        window.plausible('Puzzle Complete', {
+            props: {
+                difficulty: GameState.difficulty,
+                time_seconds: elapsed,
+                wrong_guesses: GameState.totalWrong,
+                stars: String(getStarRating(score)),
+            },
+        });
+    }
+
     showCompletionScreen();
 }
 
@@ -429,6 +444,10 @@ function setupDifficultyButtons() {
             if (d === GameState.difficulty) return;
             GameState.difficulty = d;
             localStorage.setItem('mathgrid-difficulty', d);
+
+            if (typeof window.plausible === 'function') {
+                window.plausible('Change Difficulty', { props: { difficulty: d } });
+            }
 
             DOM.difficultyBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -578,6 +597,13 @@ function setupShareButton() {
             '',
             'Play at mathgrid.app',
         ].join('\n');
+
+        // Analytics: track share
+        if (typeof window.plausible === 'function') {
+            window.plausible('Share Result', {
+                props: { method: navigator.share ? 'web-share' : 'clipboard' },
+            });
+        }
 
         if (navigator.share) {
             navigator.share({ text }).catch(() => copyToClipboard(text));

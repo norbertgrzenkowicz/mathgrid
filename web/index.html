@@ -2,16 +2,80 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="MathGrid - Daily math puzzle. Fill the 3×3 grid with numbers that satisfy both the row operation and column target.">
-    <meta name="theme-color" content="#1e1b4b">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Primary meta -->
     <title>MathGrid — Daily Math Puzzle</title>
+    <meta name="description" content="A free daily 3×3 math puzzle. Fill the grid with numbers that satisfy the row operations and column targets. New puzzle every day at midnight. Free to play.">
+    <meta name="keywords" content="math puzzle, daily puzzle, number game, math game, wordle math, math grid, brain teaser">
+    <meta name="author" content="MathGrid">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://mathgrid.app/">
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#1e1b4b">
+    <meta name="color-scheme" content="dark light">
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MathGrid">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180x180.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="MathGrid">
-    <meta property="og:description" content="Daily math puzzle — can you solve today's grid?">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MathGrid">
+    <meta property="og:title" content="MathGrid — Daily Math Puzzle">
+    <meta property="og:description" content="A daily 3×3 math puzzle. Fill the grid with numbers that satisfy the row operations and column targets. Free, no signup required.">
+    <meta property="og:url" content="https://mathgrid.app/">
+    <meta property="og:image" content="https://mathgrid.app/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MathGrid daily puzzle — fill the 3×3 grid with numbers">
+    <meta property="og:locale" content="en_US">
 
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MathGrid — Daily Math Puzzle">
+    <meta name="twitter:description" content="A daily 3×3 math puzzle. Fill the grid with numbers that satisfy the row operations and column targets. Free to play.">
+    <meta name="twitter:image" content="https://mathgrid.app/og-image.png">
+    <meta name="twitter:image:alt" content="MathGrid daily puzzle">
+
+    <!-- JSON-LD structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MathGrid",
+      "url": "https://mathgrid.app/",
+      "description": "A free daily 3×3 math puzzle game. Fill the grid with numbers that satisfy row operations and column targets.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "genre": ["Puzzle", "Math", "Educational"],
+      "inLanguage": "en"
+    }
+    </script>
+
+    <!-- Plausible Analytics (privacy-friendly, no cookies) -->
+    <!-- Replace 'mathgrid.app' with your actual domain after setting up Plausible -->
+    <script defer data-domain="mathgrid.app" src="https://plausible.io/js/script.js"></script>
+
+    <!-- Styles -->
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -138,7 +202,17 @@
         </div>
     </div>
 
+    <!-- Install prompt banner (shown when browser offers PWA install) -->
+    <div class="install-banner" id="install-banner" hidden>
+        <span>Add MathGrid to your home screen</span>
+        <div class="install-banner-actions">
+            <button class="install-btn" id="install-btn">Install</button>
+            <button class="install-dismiss" id="install-dismiss" aria-label="Dismiss">&times;</button>
+        </div>
+    </div>
+
     <script src="puzzle.js"></script>
     <script src="game.js"></script>
+    <script src="pwa.js"></script>
 </body>
 </html>
